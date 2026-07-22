@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Connecting to QBO Profit Dashboard…</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 560px; margin: 80px auto; padding: 0 20px; color: #0b0b0b; line-height: 1.5; }
+  code { background: #f2f2f0; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <p>Connecting…</p>
+  <noscript>
+    <p>JavaScript is required to finish connecting. Please enable it and reload this page.</p>
+  </noscript>
+  <p id="fallback" hidden>
+    If this page doesn't redirect automatically, make sure the QBO Profit Dashboard is running
+    locally on this machine (<code>http://localhost:3000</code>), then
+    <a id="retry-link" href="#">click here</a>.
+  </p>
+  <script>
+    // QuickBooks requires a real HTTPS redirect URI for Production apps, but this
+    // app's actual OAuth token exchange happens on a local server. This page only
+    // forwards the browser (still on the same machine) from Intuit's redirect back
+    // to the local server, carrying the same code/state/realmId query string, where
+    // the real /auth/callback handler in server.js completes the connection.
+    var target = "http://localhost:3000/auth/callback" + window.location.search;
+    document.getElementById("retry-link").href = target;
+    document.getElementById("fallback").hidden = false;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
